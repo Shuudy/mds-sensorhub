@@ -21,6 +21,13 @@ class DashboardViewModel extends ChangeNotifier {
   int get onlineCount => items.where((sensor) => sensor.isOnline).length;
   bool get hasOfflineSensors => items.any((sensor) => !sensor.isOnline);
 
+  Sensor? sensorById(String id) {
+    for (final sensor in items) {
+      if (sensor.id == id) return sensor;
+    }
+    return null;
+  }
+
   Future<void> load() async {
     _state = const Loading();
     notifyListeners();
